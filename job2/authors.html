@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Meet Our Journalists & Reporters - News Portal">
+    <title>Our Authors & Reporters - News Portal</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary-red: #d63031;
+            --dark-bg: #212529;
+            --hover-red: #b71c1c;
+            --light-bg: #f8f9fa;
+            --gold-accent: #d4af37;
+        }
+        body { font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; background: #fff; color: #333; }
+        
+        /* Reusable Header & Nav Styles */
+        .top-header { background: var(--dark-bg); color: #fff; padding: 10px 0; font-size: 0.9rem; }
+        .top-header a { color: #ccc; text-decoration: none; margin-right: 15px; transition: 0.2s; }
+        .top-header a:hover { color: #fff; }
+        .social-links a { margin-left: 12px; font-size: 1rem; }
+        .navbar-brand { font-weight: 800; font-size: 1.6rem; color: var(--primary-red) !important; }
+        .nav-link { font-weight: 500; color: #333 !important; padding: 0.75rem 1rem !important; }
+        .nav-link:hover, .nav-link.active { color: var(--primary-red) !important; }
+        .btn-login { background: var(--primary-red); color: white; border: none; font-weight: 500; }
+        .btn-login:hover { background: var(--hover-red); color: white; }
+
+        /* Breadcrumb */
+        .breadcrumb-section { background: var(--light-bg); border-bottom: 1px solid #e9ecef; }
+        .breadcrumb { margin-bottom: 0; background: transparent; padding: 15px 0; }
+        .breadcrumb-item a { color: var(--primary-red); text-decoration: none; }
+        .breadcrumb-item.active { color: #666; }
+
+        /* Editor Speech */
+        .editor-speech { padding: 50px 0; background: #fff; }
+        .editor-speech .quote-block { border-left: 4px solid var(--primary-red); padding-left: 20px; position: relative; }
+        .editor-speech .quote-block::before { content: '\201C'; font-size: 4rem; color: var(--primary-red); position: absolute; top: -15px; left: -10px; opacity: 0.15; }
+
+        /* Reporter Cards */
+        .reporter-card { border: 1px solid #e9ecef; border-radius: 10px; overflow: hidden; background: #fff; transition: transform 0.3s ease, box-shadow 0.3s ease; }
+        .reporter-card:hover { transform: translateY(-6px); box-shadow: 0 10px 25px rgba(0,0,0,0.1); }
+        .reporter-card img { height: 220px; object-fit: cover; width: 100%; }
+        .reporter-card .card-body { padding: 1.5rem; text-align: center; }
+        .reporter-name { font-weight: 700; font-size: 1.15rem; margin-bottom: 4px; }
+        .reporter-role { color: var(--primary-red); font-weight: 500; font-size: 0.9rem; margin-bottom: 10px; }
+        .reporter-beat { font-size: 0.85rem; color: #666; margin-bottom: 12px; background: var(--light-bg); padding: 4px 10px; border-radius: 20px; display: inline-block; }
+        .reporter-social a { color: #777; margin: 0 6px; font-size: 1rem; transition: 0.2s; }
+        .reporter-social a:hover { color: var(--primary-red); }
+        .senior-badge { position: absolute; top: 10px; right: 10px; background: var(--gold-accent); color: #000; font-size: 0.75rem; font-weight: 600; padding: 4px 10px; border-radius: 4px; z-index: 2; }
+
+        /* Section Titles */
+        .section-title { border-left: 5px solid var(--primary-red); padding-left: 15px; margin-bottom: 25px; font-weight: 700; }
+
+        /* Footer (Consistent) */
+        .big-footer { background: #1a1a1a; padding: 35px 0; margin-top: 40px; }
+        .footer-nav { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 15px 30px; }
+        .footer-nav a { color: #aaa; text-decoration: none; font-size: 1.05rem; font-weight: 500; transition: 0.3s; position: relative; padding-bottom: 5px; }
+        .footer-nav a:hover { color: #fff; }
+        .footer-nav a::after { content: ''; position: absolute; bottom: 0; left: 0; width: 0; height: 2px; background: var(--primary-red); transition: 0.3s; }
+        .footer-nav a:hover::after { width: 100%; }
+        .footer-bottom { background: #0d0d0d; color: #777; padding: 18px 0; font-size: 0.9rem; text-align: center; }
+        #datetime { color: var(--primary-red); font-weight: 600; }
+
+        /* Responsive Tweaks */
+        @media (max-width: 768px) {
+            .top-header { text-align: center; }
+            .top-header > div { justify-content: center; margin-bottom: 8px; }
+            .reporter-card img { height: 180px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Top Header -->
+    <header class="top-header">
+        <div class="container d-flex flex-wrap justify-content-between align-items-center">
+            <div>
+                <a href="mailto:info@newsportal.com"><i class="fas fa-envelope"></i> info@newsportal.com</a>
+                <a href="tel:+1234567890"><i class="fas fa-phone"></i> +1 234 567 890</a>
+            </div>
+            <div class="social-links">
+                <a href="https://facebook.com" target="_blank" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                <a href="https://twitter.com" target="_blank" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                <a href="https://linkedin.com" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                <a href="https://youtube.com" target="_blank" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white sticky-top shadow-sm">
+        <div class="container">
+            <a class="navbar-brand" href="index.html"><i class="fas fa-newspaper"></i> NewsPortal</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Category</a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="national.html">National</a></li>
+                            <li><a class="dropdown-item" href="politics.html">Politics</a></li>
+                            <li><a class="dropdown-item" href="sports.html">Sports</a></li>
+                            <li><a class="dropdown-item" href="education.html">Education</a></li>
+                            <li><a class="dropdown-item" href="entertainment.html">Entertainment</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item"><a class="nav-link active" href="authors.html">Author</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                </ul>
+                <a href="reporter-login.html" class="btn btn-login ms-lg-3"><i class="fas fa-user-circle me-1"></i> Reporter Login</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- i. Breadcrumb Section -->
+    <section class="breadcrumb-section">
+        <div class="container">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Our Reporters</li>
+                </ol>
+            </nav>
+        </div>
+    </section>
+
+    <main class="container py-4">
+        <!-- ii. Editor Speech Section -->
+        <section class="editor-speech mb-5">
+            <div class="row align-items-center">
+                <div class="col-lg-4 text-center mb-4 mb-lg-0">
+                    <img src="https://picsum.photos/seed/editor-authors/300/300" alt="Chief Editor" class="rounded-circle shadow-lg mb-3" style="width: 200px; height: 200px; object-fit: cover;">
+                </div>
+                <div class="col-lg-8">
+                    <h2 class="fw-bold mb-3">From the Desk of the Editor-in-Chief</h2>
+                    <p class="lead text-muted mb-3">Behind every headline, investigation, and breaking update is a dedicated journalist committed to truth and transparency. Our reporting team is carefully curated, rigorously trained, and deeply passionate about uncovering stories that matter.</p>
+                    <div class="quote-block">
+                        <p class="fst-italic mb-2">"Great journalism doesn't happen in isolation. It's the result of curious minds, relentless fact-checking, and a shared commitment to serving the public. Each author you see here has earned their place through integrity, expertise, and unwavering dedication."</p>
+                        <strong class="text-danger">Sarah Jenkins</strong><br>
+                        <small class="text-muted">Editor-in-Chief</small>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- iii. Senior Reporter Section (Bootstrap Cards) -->
+        <section class="mb-5">
+            <h3 class="section-title">Senior Reporters</h3>
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6">
+                    <div class="card reporter-card h-100 position-relative">
+                        <span class="senior-badge">SENIOR</span>
+                        <img src="https://picsum.photos/seed/senior1/400/300" class="card-img-top" alt="Senior Reporter">
+                        <div class="card-body">
+                            <h5 class="reporter-name">James Mitchell</h5>
+                            <p class="reporter-role">Political Correspondent</p>
+                            <span class="reporter-beat">Policy & Government</span>
+                            <p class="card-text small text-muted mt-2">12+ years covering federal legislation, elections, and policy reforms.</p>
+                            <div class="reporter-social">
+                                <a href="#"><i class="fab fa-twitter"></i></a>
+                                <a href="#"><i class="fab fa-linkedin"></i></a>
+                                <a href="#"><i class="fas fa-envelope"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="card reporter-card h-100 position-relative">
+                        <span class="senior-badge">SENIOR</span>
+                        <img src="https://picsum.photos/seed/senior2/400/300" class="card-img-top" alt="Senior Reporter">
+                        <div class="card-body">
+                            <h5 class="reporter-name">Aisha Rahman</h5>
+                            <p class="reporter-role">Investigative Journalist</p>
+                            <span class="reporter-beat">Crime & Accountability</span>
+                            <p class="card-text small text-muted mt-2">Award-winning reporter specializing in deep-dive investigations.</p>
+                            <div class="reporter-social">
+                                <a href="#"><i class="fab fa-twitter"></i></a>
+                                <a href="#"><i class="fab fa-linkedin"></i></a>
+                                <a href="#"><i class="fas fa-envelope"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="card reporter-card h-100 position-relative">
+                        <span class="senior-badge">SENIOR</span>
+                        <img src="https://picsum.photos/seed/senior3/400/300" class="card-img-top" alt="Senior Reporter">
+                        <div class="card-body">
+                            <h5 class="reporter-name">David Chen</h5>
+                            <p class="reporter-role">Economics Editor</p>
+                            <span class="reporter-beat">Markets & Finance</span>
+                            <p class="card-text small text-muted mt-2">Translates complex financial data into clear, actionable news.</p>
+                            <div class="reporter-social">
+                                <a href="#"><i class="fab fa-twitter"></i></a>
+                                <a href="#"><i class="fab fa-linkedin"></i></a>
+                                <a href="#"><i class="fas fa-envelope"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- iv. General Reporter Section (Bootstrap Cards) -->
+        <section>
+            <h3 class="section-title">General Reporters</h3>
+            <div class="row g-4">
+                <div class="col-lg-3 col-md-4 col-sm-6">
+                    <div class="card reporter-card h-100">
+                        <img src="https://picsum.photos/seed/gen1/400/300" class="card-img-top" alt="Reporter">
+                        <div class="card-body">
+                            <h5 class="reporter-name">Maria Lopez</h5>
+                            <p class="reporter-role">Education Reporter</p>
+                            <span class="reporter-beat">Schools & Policy</span>
+                            <p class="card-text small text-muted mt-2">Covers academic reforms, student issues, and campus developments.</p>
+                            <div class="reporter-social">
+                                <a href="#"><i class="fab fa-twitter"></i></a>
+                                <a href="#"><i class="fab fa-linkedin"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-4 col-sm-6">
+                    <div class="card reporter-card h-100">
+                        <img src="https://picsum.photos/seed/gen2/400/300" class="card-img-top" alt="Reporter">
+                        <div class="card-body">
+                            <h5 class="reporter-name">Leo Vance</h5>
+                            <p class="reporter-role">Sports Correspondent</p>
+                            <span class="reporter-beat">Athletics & Leagues</span>
+                            <p class="card-text small text-muted mt-2">Live match coverage, athlete interviews, and sports analytics.</p>
+                            <div class="reporter-social">
+                                <a href="#"><i class="fab fa-twitter"></i></a>
+                                <a href="#"><i class="fab fa-instagram"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-4 col-sm-6">
+                    <div class="card reporter-card h-100">
+                        <img src="https://picsum.photos/seed/gen3/400/300" class="card-img-top" alt="Reporter">
+                        <div class="card-body">
+                            <h5 class="reporter-name">Nina Patel</h5>
+                            <p class="reporter-role">Health & Science Writer</p>
+                            <span class="reporter-beat">Medical Research</span>
+                            <p class="card-text small text-muted mt-2">Breaks down healthcare news, tech innovations, and public health.</p>
+                            <div class="reporter-social">
+                                <a href="#"><i class="fab fa-twitter"></i></a>
+                                <a href="#"><i class="fab fa-linkedin"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-4 col-sm-6">
+                    <div class="card reporter-card h-100">
+                        <img src="https://picsum.photos/seed/gen4/400/300" class="card-img-top" alt="Reporter">
+                        <div class="card-body">
+                            <h5 class="reporter-name">Tom Reed</h5>
+                            <p class="reporter-role">Entertainment Reporter</p>
+                            <span class="reporter-beat">Film, Music & Culture</span>
+                            <p class="card-text small text-muted mt-2">Reviews, celebrity interviews, and cultural trend analysis.</p>
+                            <div class="reporter-social">
+                                <a href="#"><i class="fab fa-twitter"></i></a>
+                                <a href="#"><i class="fab fa-instagram"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Big Footer Navigation -->
+    <div class="big-footer">
+        <div class="container text-center">
+            <ul class="footer-nav">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="national.html">National</a></li>
+                <li><a href="politics.html">Politics</a></li>
+                <li><a href="sports.html">Sports</a></li>
+                <li><a href="education.html">Education</a></li>
+                <li><a href="entertainment.html">Entertainment</a></li>
+                <li><a href="authors.html">Authors</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="reporter-login.html">Reporter Login</a></li>
+                <li><a href="privacy.html">Privacy Policy</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Footer Bottom -->
+    <footer class="footer-bottom">
+        <div class="container">
+            <p class="mb-1">&copy; <span id="currentYear"></span> NewsPortal. All rights reserved.</p>
+            <p class="mb-0">Current Date & Time: <span id="datetime"></span></p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // Live Date & Time
+        function updateDateTime() {
+            const now = new Date();
+            const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric', hour: '2-digit', minute: '2-digit', second: '2-digit' };
+            document.getElementById('datetime').textContent = now.toLocaleDateString('en-US', options);
+            document.getElementById('currentYear').textContent = now.getFullYear();
+        }
+        updateDateTime();
+        setInterval(updateDateTime, 1000);
+    </script>
+</body>
+</html>
